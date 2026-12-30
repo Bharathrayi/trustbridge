@@ -1,0 +1,18 @@
+{
+  "protocol": "trustbridge-link/v1",
+  "exports": [
+    {
+      "network": "trustbridge",
+      "front_man": "trustbridge_auditor",
+      "aliases": [
+        "trustbridge",
+        "trustbridge_auditor"
+      ],
+      "url": "trustbridge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

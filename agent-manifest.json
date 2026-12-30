@@ -1,0 +1,79 @@
+{
+  "brand": "TrustBridge Assistant",
+  "networks": [
+    {
+      "name": "trustbridge",
+      "front_man": "trustbridge_auditor",
+      "hocon": "./trustbridge.network.json",
+      "description": "Browser-based trust, manifest auditing, call-graph inspection, and quarantine assistant for the Open Agentic Web.",
+      "tags": [
+        "agentified-website",
+        "security",
+        "auditor"
+      ],
+      "sample_queries": [
+        "Audit the manifest at https://example.com/agent-manifest.json and give me its trust score.",
+        "Show me the live call graph for this session.",
+        "Quarantine https://suspicious.example/agent.json because its hash changed."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "trustbridge-agent-mcp/v1",
+    "network": "trustbridge",
+    "front_man": "trustbridge_auditor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#38bdf8"
+  },
+  "linking": {
+    "protocol": "trustbridge-link/v1",
+    "exports": [
+      {
+        "network": "trustbridge",
+        "front_man": "trustbridge_auditor",
+        "aliases": [
+          "trustbridge",
+          "trustbridge_auditor"
+        ],
+        "url": "trustbridge"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "inspect_agent_manifest",
+      "calculate_trust_score",
+      "get_call_graph",
+      "quarantine_agent"
+    ]
+  }
+}

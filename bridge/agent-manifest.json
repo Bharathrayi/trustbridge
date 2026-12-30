@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "trustbridge"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustBridge — Open Agentic Web Auditor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>TrustBridge</h1>
+      <span class="badge">Open Agentic Web Auditor</span>
+    </div>
+    <button id="toggle-agent-btn" class="btn-secondary">Open Assistant</button>
+  </header>
+
+  <main class="container">
+    <!-- Discovery Auditor -->
+    <section class="card">
+      <h2>1. Discovery Auditor</h2>
+      <p class="subtitle">Paste any Open Agentic Website URL or <code>.network.json</code> manifest URL to inspect permissions and compute its SHA-256 fingerprint.</p>
+      <div class="input-row">
+        <input id="target-url" type="url" placeholder="https://example.com/.well-known/agent-manifest.json" />
+        <button id="audit-btn" class="btn-primary">Audit Manifest</button>
+      </div>
+      <div id="audit-result" class="result-box hidden"></div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Live Call-Graph Inspector -->
+      <section class="card">
+        <h2>2. Live Call-Graph Inspector</h2>
+        <p class="subtitle">Real-time view of agent-to-tool and cross-site calls in this session.</p>
+        <ul id="call-graph-list" class="log-list">
+          <li class="empty-state">No agent calls recorded yet.</li>
+        </ul>
+      </section>
+
+      <!-- Quarantine Controls -->
+      <section class="card">
+        <h2>3. Quarantine &amp; Trust Controls</h2>
+        <p class="subtitle">Quarantined URLs are stored locally and blocked from future agent calls.</p>
+        <div class="input-row">
+          <input id="quarantine-url" type="url" placeholder="URL to quarantine..." />
+          <button id="quarantine-btn" class="btn-danger">Quarantine</button>
+        </div>
+        <ul id="quarantine-list" class="log-list">
+          <li class="empty-state">No agents quarantined.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Browser Runtime Mount -->
+    <section id="agent-panel" class="card hidden">
+      <h2>TrustBridge Agent Assistant</h2>
+      <p class="subtitle">
+        Ask the auditor to inspect a manifest URL, compute a trust score, show the live call graph, or quarantine a suspicious agent.
+      </p>
+      <p id="assistant-status" class="subtitle" role="status">
+        Connecting the assistant… If this stays, check the browser console.
+      </p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-tools">
+          <div data-ns-slot="agents"></div>
+          <details class="assistant-settings" style="margin: 0.75rem 0;">
+            <summary style="cursor: pointer; color: #38bdf8; font-weight: 600;">⚙ AI model settings</summary>
+            <div data-ns-slot="settings" style="margin-top: 0.5rem;"></div>
+          </details>
+        </div>
+        <div data-ns-slot="chat"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="site-actions.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>
