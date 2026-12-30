@@ -13,7 +13,7 @@
       <h1>TrustBridge</h1>
       <span class="badge">Open Agentic Web Auditor</span>
     </div>
-    <button id="toggle-agent-btn" class="btn-secondary">Open Assistant</button>
+    <button id="toggle-agent-btn" class="btn-secondary">Toggle Assistant</button>
   </header>
 
   <main class="container">
@@ -53,7 +53,7 @@
     </div>
 
     <!-- Browser Runtime Mount -->
-    <section id="agent-panel" class="card hidden">
+    <section id="agent-panel" class="card">
       <h2>TrustBridge Agent Assistant</h2>
       <p class="subtitle">
         Ask the auditor to inspect a manifest URL, compute a trust score, show the live call graph, or quarantine a suspicious agent.
@@ -65,7 +65,7 @@
         <div data-ns-slot="header"></div>
         <div class="assistant-tools">
           <div data-ns-slot="agents"></div>
-          <details class="assistant-settings" style="margin: 0.75rem 0;">
+          <details class="assistant-settings" open style="margin: 0.75rem 0;">
             <summary style="cursor: pointer; color: #38bdf8; font-weight: 600;">⚙ AI model settings</summary>
             <div data-ns-slot="settings" style="margin-top: 0.5rem;"></div>
           </details>
