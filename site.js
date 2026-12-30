@@ -8,7 +8,8 @@ async function start() {
     const siteBase = new URL(".", location.href).href.replace(/\/$/, "");
 
     await boot("#agent-app", {
-      origin: siteBase,
+      originUrl: siteBase,
+      sandboxWorkerUrl: `${siteBase}/runtime/sandbox-worker.js`,
       manifestUrl: `${siteBase}/agent-manifest.json`,
       actions: {
         inspect_agent_manifest: actions.inspect_agent_manifest,
