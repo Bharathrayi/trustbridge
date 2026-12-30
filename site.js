@@ -5,9 +5,11 @@ const statusEl = document.getElementById("assistant-status");
 
 async function start() {
   try {
+    const siteBase = new URL(".", location.href).href.replace(/\/$/, "");
+
     await boot("#agent-app", {
-      origin: location.origin,
-      manifestUrl: "./agent-manifest.json",
+      origin: siteBase,
+      manifestUrl: `${siteBase}/agent-manifest.json`,
       actions: {
         inspect_agent_manifest: actions.inspect_agent_manifest,
         calculate_trust_score: actions.calculate_trust_score,
